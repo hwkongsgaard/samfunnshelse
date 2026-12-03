@@ -153,8 +153,7 @@ ul.metode b { color: var(--ink); font-weight: 600; }
 .avsender b { font: 700 0.95rem var(--f-display); color: var(--ink); letter-spacing: -0.005em; }
 
 /* Målkart */
-.kartpar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
-@media (max-width: 1200px) { .kartpar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.kartpar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 @media (max-width: 900px) { .kartpar { grid-template-columns: minmax(0, 1fr); } }
 .kartpar figure { margin: 0; display: grid; gap: 10px; align-content: start; }
 .kartpar .plate { background: var(--plate); border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
@@ -439,7 +438,7 @@ function kart(k) {
                   diag: ["Diagnose → sykehus", "under 90 minutter fra diagnose til ankomst sykehus"],
                   diag60: ["Diagnose → sykehus 60", "under 60 minutter fra diagnose til ankomst sykehus"],
                   esc: ["Ambulanse → wire (ESC)", "under 120 minutter fra ambulansen er hos pasienten til wire-gjennombrudd"] };
-  document.getElementById("kartpar").innerHTML = ["diag60", "diag", "d2w", "esc"].map(id => {
+  document.getElementById("kartpar").innerHTML = ["diag", "d2w", "esc"].map(id => {
     const u = D.utgaver.find(x => x.id === id), a = u[k].andel[u[k].grense];
     return `<figure><div class="plate"><img alt="Kart over Norge for ${tekst[id][0]}: farget etter minutter under (blå) eller over (rød) målet: ${tekst[id][1]}. ${pst(a)} % av befolkningen når målet." src="data:image/png;base64,${D.kart[id][k]}"></div>
       ${kartleg(u[k].grense)}<figcaption><b>${tekst[id][0]}: ${pst(a)} %</b><span>Målet er ${tekst[id][1]}.</span></figcaption></figure>`;
@@ -447,8 +446,8 @@ function kart(k) {
 }
 {
   const d = D.utgaver.find(u => u.id === "d2w").uten, g = D.utgaver.find(u => u.id === "diag").uten, e = D.utgaver.find(u => u.id === "esc").uten;
-  document.getElementById("kart-tekst").textContent = `Hver prikk er en befolket rute, farget etter tiden: blå når målet, rød gjør det ikke. Grensen er 60 eller 90 minutter for diagnose → sykehus og 120 for 113 → wire-gjennombrudd og ESC-målet, og klassene er like brede rundt grensen i alle kartene. ` +
-    `Med 90 minutter fra diagnose til sykehus når ${pst(g.andel[90])} % målet, med 60 minutter ${pst(g.andel[60])} %. AMK-tiden og ambulansens kjøretid til hjemmet teller ikke i diagnosemålet. Med 113 → wire-gjennombrudd når ${pst(d.andel[120])} % wire-gjennombrudd innen 120 minutter fra nødsamtalen. Med ESC-målet, der klokken starter når ambulansen er hos pasienten, når ${pst(e.andel[120])} % wire-gjennombrudd innen 120 minutter.`;
+  document.getElementById("kart-tekst").textContent = `Hver prikk er en befolket rute, farget etter tiden: blå når målet, rød gjør det ikke. Grensen er 90 minutter for diagnose → sykehus og 120 for 113 → wire-gjennombrudd og ESC-målet, og klassene er like brede rundt grensen i alle kartene. ` +
+    `Med 90 minutter fra diagnose til sykehus når ${pst(g.andel[90])} % målet. AMK-tiden og ambulansens kjøretid til hjemmet teller ikke i diagnosemålet. Med 113 → wire-gjennombrudd når ${pst(d.andel[120])} % wire-gjennombrudd innen 120 minutter fra nødsamtalen. Med ESC-målet, der klokken starter når ambulansen er hos pasienten, når ${pst(e.andel[120])} % wire-gjennombrudd innen 120 minutter.`;
 }
 document.querySelectorAll('input[name="bodo-kart"]').forEach(i => i.addEventListener("change", e => kart(e.target.value)));
 kart("uten");
